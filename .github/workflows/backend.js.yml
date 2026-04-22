@@ -14,21 +14,25 @@ jobs:
       matrix:
         node-version: [18.x]
 
+    defaults:
+      run:
+        working-directory: ./Backend   
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node 
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies nodejs
+        run: npm i
 
-      - name: Build
+      - name: Build nodejs
         run: npm run build --if-present
 
-      - name: Test
+      - name: Test nodejs
         run: npm test
   docker:
     if: github.event_name == 'push'
@@ -51,11 +55,3 @@ jobs:
           context: ./Backend
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/backend:latest
-
-      # 🔹 Frontend image
-      - name: Build & Push Frontend
-        uses: docker/build-push-action@v5
-        with:
-          context: ./SavingsApp
-          push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/frontend:latest

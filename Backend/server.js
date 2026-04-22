@@ -37,12 +37,15 @@ app.use('/',(req,res)=>{
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, async () => { 
-    try{
-        await connectDB();
-        console.log(`server running on, ${PORT}`);
-    }catch(err){
-        console.log("Error in lisening",err);
-    }
+if (process.env.NODE_ENV !== "test") {
+  app.listen(PORT, async () => { 
+      try{
+          await connectDB();
+          console.log(`server running on, ${PORT}`);
+      }catch(err){
+          console.log("Error in lisening",err);
+      }
+  }
+  );
 }
-);
+export default app;
